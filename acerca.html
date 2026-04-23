@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <script>
+        (function () {
+            var modo = localStorage.getItem('modo');
+            var isDark = (modo === 'dark');
+            // Aplicamos clase dark al html
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            }
+            // Inyectamos CSS inline para forzar el fondo inmediato
+            var style = document.createElement('style');
+            style.textContent = 'html { background: ' + (isDark ? '#0f1613' : '#f4f6f5') + '; }';
+            document.head.appendChild(style);
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://conalepbc.edu.mx/wp-content/uploads/2020/01/faviconconalep-1-32x32.png"
+        sizes="32x32">
+    <title>CONALEP Tijuana II - Acerca de</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+    <script defer src="funciones.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-container">
+                <img src="imagenes/logoNav.png" alt="Logo CONALEP" class="logo">
+            </div>
+            <nav class="nav-container">
+                <ul class="nav">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li class="nav-dropdown">
+                        <div class="nav-dropdown-trigger">
+                            <span class="nav-link-ptb">PTB</span>
+                            <span class="dropdown-arrow" aria-label="Abrir menú de carreras">▾</span>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a href="administracion.html"><span class="drop-icon">📊</span><span
+                                        class="drop-texto"><strong>Administración</strong><small>Gestión y
+                                            liderazgo</small></span></a></li>
+                            <li><a href="alimentos.html"><span class="drop-icon">🍽️</span><span
+                                        class="drop-texto"><strong>Alimentos y Bebidas</strong><small>Gastronomía
+                                            profesional</small></span></a></li>
+                            <li><a href="conservacion.html"><span class="drop-icon">🌿</span><span
+                                        class="drop-texto"><strong>Cuidado del Medio Ambiente</strong><small>Desarrollo
+                                            sustentable</small></span></a></li>
+                            <li><a href="informatica.html"><span class="drop-icon">💻</span><span
+                                        class="drop-texto"><strong>Informática</strong><small>Software y
+                                            tecnología</small></span></a></li>
+                            <li class="drop-ver-todas"><a href="index.html#carreras">Ver todas las carreras →</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="acerca.html" class="activo">Acerca</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <button id="modoBtn" class="modo-btn" aria-label="Cambiar modo oscuro">
+                <span class="modo-icono">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero con efecto parallax suave -->
+        <section class="hero-interno parallax">
+            <div class="hero-interno-content">
+                <h1>Acerca de CONALEP Tijuana II</h1>
+                <p>Más de 30 años formando técnicos profesionales en Baja California</p>
+            </div>
+        </section>
+
+        <!-- Contadores animados -->
+        <section class="stats-acerca">
+            <div class="container">
+                <div class="stats-grid-acerca">
+                    <div class="stat-card-acerca" data-count="32">
+                        <span class="stat-num-acerca" id="years">0</span>
+                        <span class="stat-label-acerca">Años de experiencia</span>
+                    </div>
+                    <div class="stat-card-acerca" data-count="4">
+                        <span class="stat-num-acerca" id="careers">0</span>
+                        <span class="stat-label-acerca">Carreras técnicas</span>
+                    </div>
+                    <div class="stat-card-acerca" data-count="2500">
+                        <span class="stat-num-acerca" id="graduates">0</span>
+                        <span class="stat-label-acerca">Egresados exitosos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Línea de tiempo interactiva -->
+        <section class="timeline">
+            <div class="container">
+                <div class="section-header centrado">
+                    <span class="etiqueta-seccion">Nuestra historia</span>
+                    <h2>Una trayectoria de excelencia</h2>
+                </div>
+                <div class="timeline-grid">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1994</div>
+                        <div class="timeline-content">
+                            <h3>Fundación</h3>
+                            <p>Apertura del plantel CONALEP Tijuana II con las primeras carreras técnicas.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2005</div>
+                        <div class="timeline-content">
+                            <h3>Expansión</h3>
+                            <p>Inauguración de nuevos laboratorios y talleres especializados.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-content">
+                            <h3>Reconocimiento</h3>
+                            <p>Certificación como plantel de excelencia por la SEP.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-content">
+                            <h3>Innovación</h3>
+                            <p>Implementación de aulas híbridas y programa de vinculación internacional.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Misión, Visión, Valores (con efecto 3D) -->
+        <section class="mvv-3d">
+            <div class="container">
+                <div class="grid-3d">
+                    <div class="card-3d">
+                        <div class="card-front">
+                            <div class="icon-mvv">🎯</div>
+                            <h3>Misión</h3>
+                            <p>Formar Profesionales Técnicos Bachiller...</p>
+                        </div>
+                        <div class="card-back">
+                            <p>Formar Profesionales Técnicos Bachiller con competencias laborales y valores, capaces de
+                                integrarse al sector productivo y contribuir al desarrollo económico y social de la
+                                región.</p>
+                        </div>
+                    </div>
+                    <div class="card-3d">
+                        <div class="card-front">
+                            <div class="icon-mvv">👁️</div>
+                            <h3>Visión</h3>
+                            <p>Ser la institución líder en educación técnica...</p>
+                        </div>
+                        <div class="card-back">
+                            <p>Ser la institución de educación media superior técnica líder en Baja California,
+                                reconocida por su calidad académica, vinculación empresarial y formación integral de sus
+                                estudiantes.</p>
+                        </div>
+                    </div>
+                    <div class="card-3d">
+                        <div class="card-front">
+                            <div class="icon-mvv">⭐</div>
+                            <h3>Valores</h3>
+                            <ul>
+                                <li>Responsabilidad</li>
+                                <li>Respeto</li>
+                                <li>Honestidad</li>
+                            </ul>
+                        </div>
+                        <div class="card-back">
+                            <ul>
+                                <li>Excelencia</li>
+                                <li>Trabajo en equipo</li>
+                                <li>Innovación</li>
+                                <li>Compromiso social</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería dinámica con overlay -->
+        <section class="galeria-interactiva">
+            <div class="container">
+                <div class="section-header centrado">
+                    <span class="etiqueta-seccion">Nuestras instalaciones</span>
+                    <h2>Espacios diseñados para tu aprendizaje</h2>
+                </div>
+                <div class="galeria-grid">
+                    <div class="galeria-item">
+                        <img src="imagenes/Informatica.png" alt="Laboratorio">
+                        <div class="overlay">Laboratorio de cómputo</div>
+                    </div>
+                    <div class="galeria-item">
+                        <img src="imagenes/Alimentos.png" alt="Cocina">
+                        <div class="overlay">Cocina profesional</div>
+                    </div>
+                    <div class="galeria-item">
+                        <img src="imagenes/Conservacion.png" alt="Ciencias">
+                        <div class="overlay">Laboratorio de ciencias</div>
+                    </div>
+                    <div class="galeria-item">
+                        <img src="imagenes/administracion.png" alt="Aulas">
+                        <div class="overlay">Aulas especializadas</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA animado -->
+        <section class="cta-final">
+            <div class="cta-inner">
+                <h2>¿Quieres formar parte de nuestra comunidad?</h2>
+                <p>Contáctanos para más información sobre el proceso de admisión.</p>
+                <a href="contacto.html" class="btn-hero-pri">Contáctanos ahora →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <!-- igual que antes -->
+        <div class="footer-inner">
+            <div class="footer-col">
+                <img src="imagenes/logoFooter.png" alt="Logo CONALEP" class="footer-logo">
+                <p class="footer-desc">Formando el talento técnico de México desde Tijuana, Baja California.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-titulo">Carreras PTB</p>
+                <ul class="footer-links">
+                    <li><a href="administracion.html">Administración</a></li>
+                    <li><a href="alimentos.html">Alimentos y Bebidas</a></li>
+                    <li><a href="conservacion.html">Cuidado del Medio Ambiente</a></li>
+                    <li><a href="informatica.html">Informática</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-titulo">Navegación</p>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="acerca.html">Acerca de</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CONALEP Tijuana II · Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <style>
+        /* Estilos específicos para acerca.html dinámico */
+        .hero-interno {
+            background: linear-gradient(135deg, var(--verde-osc), var(--verde));
+            padding: 100px 24px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .hero-interno h1 {
+            font-size: clamp(28px, 4vw, 48px);
+            margin-bottom: 12px;
+            animation: fadeUp 0.8s ease;
+        }
+
+        .hero-interno p {
+            font-size: 18px;
+            animation: fadeUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stats-acerca {
+            background: var(--verde-claro);
+            padding: 60px 24px;
+        }
+
+        .stats-grid-acerca {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-card-acerca {
+            text-align: center;
+            background: var(--blanco);
+            padding: 30px 40px;
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+            min-width: 180px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card-acerca:hover {
+            transform: translateY(-8px);
+        }
+
+        .stat-num-acerca {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--verde);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label-acerca {
+            font-size: 14px;
+            color: var(--texto-suave);
+            margin-top: 8px;
+            display: block;
+        }
+
+        .timeline {
+            padding: 60px 24px;
+            background: var(--fondo);
+        }
+
+        .timeline-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-grid::before {
+            content: '';
+            position: absolute;
+            left: 120px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--verde);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-year {
+            width: 100px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--verde);
+            text-align: right;
+            padding-right: 30px;
+        }
+
+        .timeline-content {
+            background: var(--blanco);
+            padding: 20px;
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+            flex: 1;
+            margin-left: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: var(--sombra-card);
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 8px;
+            color: var(--verde-osc);
+        }
+
+        .grid-3d {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card-3d {
+            background: transparent;
+            perspective: 1000px;
+            height: 280px;
+            cursor: pointer;
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--radio);
+            padding: 24px;
+            transition: transform 0.6s;
+            background: var(--blanco);
+            box-shadow: var(--sombra);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-front {
+            transform: rotateY(0deg);
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background: var(--verde);
+            color: white;
+        }
+
+        .card-3d:hover .card-front {
+            transform: rotateY(180deg);
+        }
+
+        .card-3d:hover .card-back {
+            transform: rotateY(0deg);
+        }
+
+        .icon-mvv {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .galeria-interactiva {
+            padding: 60px 24px;
+            background: var(--verde-claro);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .galeria-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radio);
+            cursor: pointer;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(1, 70, 50, 0.9), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .galeria-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .timeline-grid::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                margin-left: 30px;
+            }
+
+            .timeline-year {
+                text-align: left;
+                padding-left: 0;
+                margin-bottom: 8px;
+            }
+
+            .timeline-content {
+                margin-left: 0;
+            }
+
+            .grid-3d {
+                grid-template-columns: 1fr;
+            }
+
+            .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid-acerca {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+
+    <script>
+        // Contador animado con Intersection Observer
+        const counters = document.querySelectorAll('.stat-num-acerca');
+        let started = false;
+        function startCounters() {
+            counters.forEach(counter => {
+                const target = parseInt(counter.parentElement.getAttribute('data-count'));
+                let current = 0;
+                const increment = target / 50;
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !started) {
+                    started = true;
+                    startCounters();
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+        const statsSection = document.querySelector('.stats-acerca');
+        if (statsSection) observer.observe(statsSection);
+
+        // Añadir clase para animaciones al hacer scroll (fade-in)
+        const fadeElements = document.querySelectorAll('.timeline-item, .card-3d, .galeria-item');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        fadeElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            fadeObserver.observe(el);
+        });
+    </script>
+    <!-- Overlay de transición entre páginas -->
+    <div id="page-transition"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: transparent; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity 0.2s ease;">
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ANTI-FLASH: fondo correcto desde el primer momento -->
+    <script>
+        (function() {
+            var modo = localStorage.getItem('modo');
+            var isDark = (modo === 'dark');
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            }
+            var style = document.createElement('style');
+            style.textContent = 'html { background: ' + (isDark ? '#0f1613' : '#f4f6f5') + '; }';
+            document.head.appendChild(style);
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONALEP Tijuana II - Conservación del Medio Ambiente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+    <script defer src="funciones.js"></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo-container">
+            <img src="imagenes/logo.png" alt="Logo CONALEP" class="logo">
+        </div>
+        <nav class="nav-container">
+            <ul class="nav">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="nav-dropdown">
+                    <div class="nav-dropdown-trigger">
+                        <span class="nav-link-ptb">PTB</span>
+                        <span class="dropdown-arrow" aria-label="Abrir menú de carreras">▾</span>
+                    </div>
+                    <ul class="dropdown-menu">
+                        <li><a href="administracion.html"><span class="drop-icon">📊</span><span class="drop-texto"><strong>Administración</strong><small>Gestión y liderazgo</small></span></a></li>
+                        <li><a href="alimentos.html"><span class="drop-icon">🍽️</span><span class="drop-texto"><strong>Alimentos y Bebidas</strong><small>Gastronomía profesional</small></span></a></li>
+                        <li><a href="conservacion.html"><span class="drop-icon">🌿</span><span class="drop-texto"><strong>Cuidado del Medio Ambiente</strong><small>Desarrollo sustentable</small></span></a></li>
+                        <li><a href="informatica.html"><span class="drop-icon">💻</span><span class="drop-texto"><strong>Informática</strong><small>Software y tecnología</small></span></a></li>
+                        <li class="drop-ver-todas"><a href="index.html#carreras">Ver todas las carreras →</a></li>
+                    </ul>
+                </li>
+                <li><a href="acerca.html">Acerca</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <button id="modoBtn" class="modo-btn" aria-label="Cambiar modo oscuro">
+            <span class="modo-icono">🌙</span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <!-- Hero con efecto typing -->
+    <section class="hero-interno hero-dinamico">
+        <div class="particulas-fondo"></div>
+        <div class="hero-interno-content">
+            <h1>Profesional Técnico Bachiller en <span class="highlight">Cuidado del Medio Ambiente</span></h1>
+            <p id="typing-subtitle"></p>
+        </div>
+    </section>
+
+    <!-- Datos clave con contadores -->
+    <section class="datos-clave">
+        <div class="container">
+            <div class="datos-grid">
+                <div class="dato-item" data-count="3">
+                    <span class="dato-icon">⏱️</span>
+                    <span class="dato-num" id="counter-years">0</span>
+                    <span class="dato-label">Años de duración</span>
+                </div>
+                <div class="dato-item" data-count="85">
+                    <span class="dato-icon">♻️</span>
+                    <span class="dato-num" id="counter-empleo">0</span>
+                    <span class="dato-label">% Inserción laboral</span>
+                </div>
+                <div class="dato-item" data-count="6">
+                    <span class="dato-icon">🌱</span>
+                    <span class="dato-num" id="counter-modulos">0</span>
+                    <span class="dato-label">Áreas de práctica</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ¿Qué aprenderás? -->
+    <section class="que-aprenderas fade-scroll">
+        <div class="container-2cols">
+            <div class="texto-col">
+                <span class="etiqueta-seccion">La carrera</span>
+                <h2>Protege, conserva y restaura el planeta</h2>
+                <p>La carrera de Cuidado del Medio Ambiente en CONALEP Tijuana II te forma como un técnico capaz de evaluar impactos ambientales, gestionar residuos, promover el desarrollo sustentable y restaurar ecosistemas, con una sólida base de bachillerato.</p>
+                <ul class="lista-check">
+                    <li>✓ Monitoreo de calidad de agua, aire y suelo</li>
+                    <li>✓ Manejo de residuos sólidos y peligrosos</li>
+                    <li>✓ Restauración ecológica y educación ambiental</li>
+                    <li>✓ Energías renovables y eficiencia energética</li>
+                </ul>
+            </div>
+            <div class="imagen-col">
+                <img src="imagenes/Conservacion.png" alt="Área verde CONALEP">
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan de estudios -->
+    <section class="plan-estudios fade-scroll">
+        <div class="container">
+            <div class="section-header centrado">
+                <span class="etiqueta-seccion">Plan de estudios</span>
+                <h2>Materias por semestre</h2>
+                <p>Formación teórico-práctica con enfoque en sustentabilidad.</p>
+            </div>
+            <div class="semestres-grid">
+                <div class="semestre-card">
+                    <h3>Primer semestre</h3>
+                    <ul><li>Introducción a las ciencias ambientales</li><li>Ecología y biodiversidad</li><li>Química ambiental</li><li>Matemáticas aplicadas</li><li>Inglés I</li></ul>
+                </div>
+                <div class="semestre-card">
+                    <h3>Segundo semestre</h3>
+                    <ul><li>Manejo de residuos sólidos</li><li>Conservación de suelos</li><li>Educación ambiental</li><li>Biología</li><li>Inglés II</li></ul>
+                </div>
+                <div class="semestre-card">
+                    <h3>Tercer semestre</h3>
+                    <ul><li>Gestión de recursos hídricos</li><li>Impacto ambiental</li><li>Energías renovables</li><li>Estadística ambiental</li><li>Inglés III</li></ul>
+                </div>
+                <div class="semestre-card">
+                    <h3>Cuarto semestre</h3>
+                    <ul><li>Contaminación atmosférica</li><li>Restauración ecológica</li><li>Sistemas de gestión ambiental</li><li>Legislación ambiental</li><li>Inglés IV</li></ul>
+                </div>
+                <div class="semestre-card">
+                    <h3>Quinto semestre</h3>
+                    <ul><li>Evaluación de impacto ambiental</li><li>Proyectos de sustentabilidad</li><li>Auditoría ambiental</li><li>Emprendimiento verde</li><li>Formación socioemocional</li></ul>
+                </div>
+                <div class="semestre-card">
+                    <h3>Sexto semestre</h3>
+                    <ul><li>Proyecto de titulación (restauración)</li><li>Cambio climático y adaptación</li><li>Vinculación laboral</li><li>Responsabilidad social</li><li>Estadía profesional en parques o empresas</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perfil de egreso -->
+    <section class="perfil-egreso fade-scroll">
+        <div class="container">
+            <div class="grid-2">
+                <div class="perfil-item">
+                    <div class="perfil-icon">🎯</div>
+                    <h3>Habilidades técnicas</h3>
+                    <ul><li>Realizar muestreos y análisis ambientales.</li><li>Diseñar planes de manejo de residuos.</li><li>Implementar programas de educación ambiental.</li><li>Evaluar impactos y proponer medidas correctivas.</li></ul>
+                </div>
+                <div class="perfil-item">
+                    <div class="perfil-icon">🧠</div>
+                    <h3>Competencias transversales</h3>
+                    <ul><li>Conciencia ética y responsabilidad ecológica.</li><li>Trabajo interdisciplinario.</li><li>Comunicación para la divulgación ambiental.</li><li>Liderazgo en proyectos verdes.</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campo laboral -->
+    <section class="campo-laboral fade-scroll">
+        <div class="container">
+            <div class="section-header centrado">
+                <span class="etiqueta-seccion">¿Dónde trabajar?</span>
+                <h2>Campo laboral</h2>
+            </div>
+            <div class="campo-grid">
+                <div class="campo-card"><span class="campo-emoji">🏭</span><h4>Industria</h4><p>Departamentos de gestión ambiental, tratamiento de aguas, manejo de residuos.</p></div>
+                <div class="campo-card"><span class="campo-emoji">🏛️</span><h4>Sector público</h4><p>Parques naturales, SEMARNAT, PROFEPA, municipios.</p></div>
+                <div class="campo-card"><span class="campo-emoji">🌿</span><h4>ONG ambientales</h4><p>Educación ambiental, restauración, monitoreo comunitario.</p></div>
+                <div class="campo-card"><span class="campo-emoji">♻️</span><h4>Empresas de reciclaje</h4><p>Separación, acopio, valorización de residuos.</p></div>
+                <div class="campo-card"><span class="campo-emoji">🚀</span><h4>Emprendimiento verde</h4><p>Huertos urbanos, compostaje, consultoría ambiental.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Espacios de formación: laboratorio + 3 áreas verdes -->
+    <section class="espacios-practica fade-scroll">
+        <div class="container">
+            <div class="section-header centrado">
+                <span class="etiqueta-seccion">Espacios de formación</span>
+                <h2>Aulas vivas y laboratorio</h2>
+                <p>Instalaciones donde aprenderás en contacto directo con la naturaleza y la tecnología ambiental</p>
+            </div>
+            <div class="espacios-grid">
+                <!-- 1. Laboratorio de usos múltiples -->
+                <div class="espacio-card">
+                    <div class="espacio-imagen">
+                        <img src="imagenes/Conservacion.png" alt="Laboratorio ambiental">
+                    </div>
+                    <div class="espacio-info">
+                        <h3>🔬 Laboratorio de usos múltiples</h3>
+                        <p>Equipado para análisis de agua, suelo y aire. Microscopios, medidores de pH, material para monitoreo y experimentos ambientales.</p>
+                    </div>
+                </div>
+                <!-- 2. Área de vivero -->
+                <div class="espacio-card">
+                    <div class="espacio-imagen">
+                        <img src="imagenes/Conservacion.png" alt="Vivero">
+                    </div>
+                    <div class="espacio-info">
+                        <h3>🌱 Vivero</h3>
+                        <p>Producción de plantas nativas, germinación y cuidados para reforestación y restauración ecológica. Mantenido por los alumnos.</p>
+                    </div>
+                </div>
+                <!-- 3. Huerto escolar y compostaje -->
+                <div class="espacio-card">
+                    <div class="espacio-imagen">
+                        <img src="imagenes/Conservacion.png" alt="Huerto">
+                    </div>
+                    <div class="espacio-info">
+                        <h3>🥬 Huerto orgánico y compostaje</h3>
+                        <p>Espacio de cultivo de hortalizas con técnicas agroecológicas, más área de composta para aprovechar residuos orgánicos.</p>
+                    </div>
+                </div>
+                <!-- 4. Jardín de especies nativas -->
+                <div class="espacio-card">
+                    <div class="espacio-imagen">
+                        <img src="imagenes/Conservacion.png" alt="Jardín nativo">
+                    </div>
+                    <div class="espacio-info">
+                        <h3>🌼 Jardín de especies nativas</h3>
+                        <p>Área ajardinada con flora de Baja California (jarillas, biznagas, palo fierro) que los estudiantes mantienen y estudian.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="cta-final fade-scroll">
+        <div class="cta-inner">
+            <h2>¿Quieres ser guardián del planeta?</h2>
+            <p>Contáctanos para más información sobre inscripciones y requisitos.</p>
+            <a href="contacto.html" class="btn-hero-pri">Solicitar información →</a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-col">
+            <img src="imagenes/logo.png" alt="Logo CONALEP" class="footer-logo">
+            <p class="footer-desc">Formando el talento técnico de México desde Tijuana, Baja California.</p>
+        </div>
+        <div class="footer-col">
+            <p class="footer-titulo">Carreras PTB</p>
+            <ul class="footer-links">
+                <li><a href="administracion.html">Administración</a></li>
+                <li><a href="alimentos.html">Alimentos y Bebidas</a></li>
+                <li><a href="conservacion.html">Cuidado del Medio Ambiente</a></li>
+                <li><a href="informatica.html">Informática</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <p class="footer-titulo">Navegación</p>
+            <ul class="footer-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="acerca.html">Acerca de</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 CONALEP Tijuana II · Todos los derechos reservados</p>
+    </div>
+</footer>
+
+<!-- Overlay de transición -->
+<div id="page-transition" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: transparent; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity 0.2s ease;"></div>
+
+<style>
+    /* Estilos específicos para conservacion.html */
+    .hero-interno {
+        background: linear-gradient(135deg, var(--verde-osc), var(--verde));
+        padding: 100px 24px;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+    .particulas-fondo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+        background-size: 30px 30px;
+        animation: moverParticulas 20s linear infinite;
+        opacity: 0.3;
+        pointer-events: none;
+    }
+    @keyframes moverParticulas {
+        0% { background-position: 0 0; }
+        100% { background-position: 60px 60px; }
+    }
+    .hero-interno h1 { font-size: clamp(28px,4vw,44px); margin-bottom: 12px; }
+    .hero-interno .highlight { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 40px; display: inline-block; }
+    #typing-subtitle { font-size: 18px; opacity: 0.9; min-height: 32px; }
+    .datos-clave { background: var(--fondo); padding: 40px 0; }
+    .datos-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .dato-item { text-align: center; background: var(--blanco); padding: 24px 32px; border-radius: var(--radio); box-shadow: var(--sombra); min-width: 180px; transition: transform 0.3s; }
+    .dato-item:hover { transform: translateY(-6px); }
+    .dato-icon { font-size: 36px; display: block; margin-bottom: 8px; }
+    .dato-num { font-size: 32px; font-weight: 800; color: var(--verde); display: block; line-height: 1; }
+    .dato-label { font-size: 13px; color: var(--texto-suave); }
+    .container-2cols { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .que-aprenderas { padding: 60px 0; background: var(--verde-claro); }
+    .lista-check { list-style: none; margin-top: 20px; }
+    .lista-check li { margin: 12px 0; font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
+    .imagen-col img { width: 100%; border-radius: var(--radio); box-shadow: var(--sombra); height: 300px; object-fit: cover; transition: transform 0.4s; }
+    .imagen-col img:hover { transform: scale(1.02); }
+    .plan-estudios { padding: 60px 0; background: var(--fondo); }
+    .semestres-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 40px; }
+    .semestre-card { background: var(--blanco); padding: 20px; border-radius: var(--radio); box-shadow: var(--sombra); transition: transform 0.3s, box-shadow 0.3s; }
+    .semestre-card:hover { transform: translateY(-8px); box-shadow: var(--sombra-card); }
+    .semestre-card h3 { color: var(--verde); margin-bottom: 12px; border-left: 4px solid var(--verde); padding-left: 12px; }
+    .semestre-card ul { list-style: none; }
+    .semestre-card li { margin: 8px 0; font-size: 14px; color: var(--texto-suave); display: flex; align-items: baseline; gap: 6px; }
+    .semestre-card li::before { content: "▹"; color: var(--verde); font-size: 12px; }
+    .perfil-egreso { padding: 60px 0; background: var(--verde-claro); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .perfil-item { background: var(--blanco); padding: 28px; border-radius: var(--radio); transition: transform 0.3s; }
+    .perfil-item:hover { transform: translateY(-5px); }
+    .perfil-icon { font-size: 40px; margin-bottom: 12px; }
+    .perfil-item h3 { font-size: 22px; margin-bottom: 16px; color: var(--verde-osc); }
+    .perfil-item ul { list-style: none; }
+    .perfil-item li { margin: 12px 0; padding-left: 20px; position: relative; line-height: 1.4; }
+    .perfil-item li::before { content: "✔️"; position: absolute; left: 0; color: var(--verde); }
+    .campo-laboral { padding: 60px 0; background: var(--fondo); }
+    .campo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 24px; margin-top: 40px; }
+    .campo-card { background: var(--blanco); padding: 24px; border-radius: var(--radio); text-align: center; transition: transform 0.3s, background 0.3s; }
+    .campo-card:hover { transform: translateY(-8px); background: var(--verde-claro); }
+    .campo-emoji { font-size: 42px; display: block; margin-bottom: 12px; }
+    .campo-card h4 { font-size: 18px; margin-bottom: 12px; color: var(--verde-osc); }
+    /* Espacios de formación: 4 columnas */
+    .espacios-practica { padding: 60px 0; background: var(--verde-claro); }
+    .espacios-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin-top: 40px;
+    }
+    .espacio-card {
+        background: var(--blanco);
+        border-radius: var(--radio);
+        overflow: hidden;
+        box-shadow: var(--sombra);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .espacio-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--sombra-card);
+    }
+    .espacio-imagen img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+    .espacio-info {
+        padding: 18px;
+    }
+    .espacio-info h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: var(--verde-osc);
+    }
+    .espacio-info p {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--texto-suave);
+    }
+    .fade-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-scroll.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 1024px) {
+        .espacios-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+        .container-2cols, .grid-2 { grid-template-columns: 1fr; }
+        .semestres-grid { grid-template-columns: 1fr; }
+        .datos-grid { flex-direction: column; align-items: center; }
+        .hero-interno { padding: 50px 20px; }
+        .espacios-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<script>
+    // Efecto de escritura
+    const subtitleText = "Evalúa, protege y restaura los ecosistemas";
+    let i = 0;
+    const typingElement = document.getElementById("typing-subtitle");
+    function typeWriter() {
+        if (i < subtitleText.length) {
+            typingElement.innerHTML += subtitleText.charAt(i);
+            i++;
+            setTimeout(typeWriter, 40);
+        }
+    }
+    typeWriter();
+
+    // Contadores animados
+    function startCounter(counterElement, target) {
+        let current = 0;
+        const increment = target / 50;
+        const update = () => {
+            if (current < target) {
+                current += increment;
+                counterElement.innerText = Math.ceil(current);
+                requestAnimationFrame(update);
+            } else {
+                counterElement.innerText = target;
+            }
+        };
+        update();
+    }
+    const counters = [
+        { element: document.getElementById("counter-years"), target: 3 },
+        { element: document.getElementById("counter-empleo"), target: 85 },
+        { element: document.getElementById("counter-modulos"), target: 6 }
+    ];
+    const observerCounters = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const targetElem = entry.target;
+                const index = [...document.querySelectorAll('.dato-item')].indexOf(targetElem);
+                if (index !== -1 && counters[index] && counters[index].element.innerText === "0") {
+                    startCounter(counters[index].element, counters[index].target);
+                }
+                observerCounters.unobserve(targetElem);
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.dato-item').forEach(item => observerCounters.observe(item));
+
+    // Animaciones scroll
+    const fadeElements = document.querySelectorAll('.fade-scroll');
+    const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                fadeObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+    fadeElements.forEach(el => fadeObserver.observe(el));
+</script>
+
+</body>
+</html>

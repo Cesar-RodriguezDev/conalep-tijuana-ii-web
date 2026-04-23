@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <script>
+        (function () {
+            var modo = localStorage.getItem('modo');
+            var isDark = (modo === 'dark');
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            }
+            var style = document.createElement('style');
+            style.textContent = 'html { background: ' + (isDark ? '#0f1613' : '#f4f6f5') + '; }';
+            document.head.appendChild(style);
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://conalepbc.edu.mx/wp-content/uploads/2020/01/faviconconalep-1-32x32.png"
+        sizes="32x32">
+    <title>CONALEP Tijuana II - Contacto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+    <script defer src="funciones.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-container">
+                <img src="imagenes/logoNav.png" alt="Logo CONALEP" class="logo">
+            </div>
+            <nav class="nav-container">
+                <ul class="nav">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li class="nav-dropdown">
+                        <div class="nav-dropdown-trigger">
+                            <span class="nav-link-ptb">PTB</span>
+                            <span class="dropdown-arrow" aria-label="Abrir menú de carreras">▾</span>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a href="administracion.html"><span class="drop-icon">📊</span><span
+                                        class="drop-texto"><strong>Administración</strong><small>Gestión y
+                                            liderazgo</small></span></a></li>
+                            <li><a href="alimentos.html"><span class="drop-icon">🍽️</span><span
+                                        class="drop-texto"><strong>Alimentos y Bebidas</strong><small>Gastronomía
+                                            profesional</small></span></a></li>
+                            <li><a href="conservacion.html"><span class="drop-icon">🌿</span><span
+                                        class="drop-texto"><strong>Cuidado del Medio Ambiente</strong><small>Desarrollo
+                                            sustentable</small></span></a></li>
+                            <li><a href="informatica.html"><span class="drop-icon">💻</span><span
+                                        class="drop-texto"><strong>Informática</strong><small>Software y
+                                            tecnología</small></span></a></li>
+                            <li class="drop-ver-todas"><a href="index.html#carreras">Ver todas las carreras →</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="acerca.html">Acerca</a></li>
+                    <li><a href="contacto.html" class="activo">Contacto</a></li>
+                </ul>
+            </nav>
+            <button id="modoBtn" class="modo-btn" aria-label="Cambiar modo oscuro">
+                <span class="modo-icono">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero con efecto typing -->
+        <section class="hero-interno typing-hero">
+            <div class="hero-interno-content">
+                <h1 id="typing-title"></h1>
+                <p>Estamos para servirte. Comunícate con nosotros.</p>
+            </div>
+        </section>
+
+        <!-- Botones de contacto rápido -->
+        <div class="quick-contact">
+            <a href="https://wa.me/526641234567" target="_blank" class="quick-btn whatsapp">📱 WhatsApp</a>
+            <a href="tel:+526641234567" class="quick-btn call">📞 Llamar</a>
+            <a href="mailto:contacto@conaleptijuana2.edu.mx" class="quick-btn email">✉️ Correo</a>
+        </div>
+
+        <div class="contacto-wrapper">
+            <div class="container-contacto">
+                <!-- Columna izquierda: información de contacto con animación -->
+                <div class="info-contacto animate-left">
+                    <span class="etiqueta-seccion">Información de contacto</span>
+                    <h2>¿Tienes alguna pregunta?</h2>
+                    <p>Puedes contactarnos a través de los siguientes medios o llenando el formulario. Te atenderemos a
+                        la brevedad.</p>
+
+                    <div class="contacto-detalle">
+                        <div class="contacto-item">
+                            <div class="contacto-icono pulse">📞</div>
+                            <div>
+                                <strong>Teléfono</strong>
+                                <p>+52 (664) 622-01-10</p>
+                                <small>Lunes a viernes 9:00 - 19:00</small><br>
+                                <button class="copy-btn" data-copy="+526646220110">Copiar</button>
+                            </div>
+                        </div>
+                        <div class="contacto-item">
+                            <div class="contacto-icono pulse">✉️</div>
+                            <div>
+                                <strong>Correo electrónico</strong>
+                                <p>director_tj2@bc.conalep.edu.mx</p>
+                                <button class="copy-btn" data-copy="director_tj2@bc.conalep.edu.mx">Copiar</button>
+                            </div>
+                        </div>
+                        <div class="contacto-item">
+                            <div class="contacto-icono pulse">📍</div>
+                            <div>
+                                <strong>Dirección</strong>
+                                <p>Calz. Ermita Nte. 3900-B, <br> Rio Tijuana 3ra Etapa, 22226 Tijuana, B.C.</p>
+                                <a href="https://maps.google.com/?q=CONALEP+Tijuana+II" target="_blank"
+                                    class="map-link">Ver en mapa →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: formulario con validación en tiempo real -->
+                <div class="formulario-contacto animate-right">
+                    <form id="contactForm" action="#" method="post">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                            <span class="error-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono (opcional)</label>
+                            <input type="tel" id="telefono" name="telefono">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje *</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                            <span class="error-msg"></span>
+                        </div>
+                        <button type="submit" class="btn-hero-pri">Enviar mensaje ✈️</button>
+                        <div id="form-success" style="display:none; margin-top:15px; color:green;">✅ ¡Mensaje enviado!
+                            Te contactaremos pronto.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mapa interactivo con marcador animado -->
+        <section class="mapa-section">
+            <div class="container-mapa">
+                <div class="section-header centrado">
+                    <span class="etiqueta-seccion">Ubicación</span>
+                    <h2>Encuéntranos fácilmente</h2>
+                </div>
+                <div class="mapa-wrapper">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1414.5971305843057!2d-116.9700721719474!3d32.51284540046218!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d9476073e03785%3A0x8b6cd6be13a06a4f!2sConalep%20BC!5e0!3m2!1ses-419!2smx!4v1776925928517!5m2!1ses-419!2smx"
+                        width="100%" height="400" style="border:0; border-radius: var(--radio);" allowfullscreen=""
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <p class="mapa-nota">📍 Calz. Ermita Nte. 3900-B, Rio Tijuana 3ra Etapa, 22226 Tijuana, B.C.</p>
+            </div>
+        </section>
+
+        <!-- CTA final -->
+        <section class="cta-final">
+            <div class="cta-inner">
+                <h2>¿Prefieres que te llamemos?</h2>
+                <p>Déjanos tus datos y un asesor se pondrá en contacto contigo.</p>
+                <a href="#contactForm" class="btn-hero-pri">Solicitar llamada →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <!-- igual que antes -->
+        <div class="footer-inner">
+            <div class="footer-col">
+                <img src="imagenes/logoFooter.png" alt="Logo CONALEP" class="footer-logo">
+                <p class="footer-desc">Formando el talento técnico de México desde Tijuana, Baja California.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-titulo">Carreras PTB</p>
+                <ul class="footer-links">
+                    <li><a href="administracion.html">Administración</a></li>
+                    <li><a href="alimentos.html">Alimentos y Bebidas</a></li>
+                    <li><a href="conservacion.html">Cuidado del Medio Ambiente</a></li>
+                    <li><a href="informatica.html">Informática</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-titulo">Navegación</p>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="acerca.html">Acerca de</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CONALEP Tijuana II · Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <style>
+        /* Estilos específicos para contacto dinámico */
+        .hero-interno {
+            background: linear-gradient(135deg, var(--verde-osc), var(--verde));
+            padding: 80px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        #typing-title {
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 700;
+            margin-bottom: 12px;
+            min-height: 70px;
+        }
+
+        .quick-contact {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: -30px auto 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quick-btn {
+            background: var(--blanco);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: var(--sombra);
+            transition: transform 0.2s, background 0.2s;
+            color: var(--texto);
+        }
+
+        .quick-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .whatsapp:hover {
+            background: #25D366;
+            color: white;
+        }
+
+        .call:hover {
+            background: var(--verde);
+            color: white;
+        }
+
+        .email:hover {
+            background: #EA4335;
+            color: white;
+        }
+
+        .contacto-wrapper {
+            padding: 40px 24px;
+            background: var(--fondo);
+        }
+
+        .container-contacto {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .animate-left {
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .animate-right {
+            animation: slideInRight 0.8s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .contacto-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 28px;
+            align-items: flex-start;
+        }
+
+        .contacto-icono {
+            font-size: 28px;
+            background: var(--verde-claro);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde);
+            transition: transform 0.3s;
+        }
+
+        .pulse:hover {
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .copy-btn {
+            background: none;
+            border: 1px solid var(--verde);
+            color: var(--verde);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--verde);
+            color: white;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--verde);
+            font-weight: 500;
+        }
+
+        .formulario-contacto {
+            background: var(--blanco);
+            padding: 32px;
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(1, 125, 92, 0.2);
+            border-radius: 12px;
+            background: var(--fondo);
+            color: var(--texto);
+            transition: border 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--verde);
+            box-shadow: 0 0 0 3px rgba(1, 125, 92, 0.1);
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        input.error,
+        textarea.error {
+            border-color: #e74c3c;
+        }
+
+        .mapa-section {
+            padding: 60px 24px;
+            background: var(--verde-claro);
+        }
+
+        .mapa-wrapper {
+            border-radius: var(--radio);
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: transform 0.3s;
+        }
+
+        .mapa-wrapper:hover {
+            transform: scale(1.01);
+        }
+
+        @media (max-width: 768px) {
+            .container-contacto {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-contact {
+                margin-top: -20px;
+            }
+
+            .hero-interno {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+
+    <script>
+        // Efecto de escritura para el título
+        const titleText = "Contacto";
+        let i = 0;
+        function typeWriter() {
+            if (i < titleText.length) {
+                document.getElementById("typing-title").innerHTML += titleText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        typeWriter();
+
+        // Validación en tiempo real del formulario
+        const form = document.getElementById('contactForm');
+        const nombre = document.getElementById('nombre');
+        const email = document.getElementById('email');
+        const mensaje = document.getElementById('mensaje');
+        const successDiv = document.getElementById('form-success');
+
+        function showError(input, message) {
+            const parent = input.parentElement;
+            const errorSpan = parent.querySelector('.error-msg');
+            errorSpan.textContent = message;
+            input.classList.add('error');
+        }
+        function clearError(input) {
+            const parent = input.parentElement;
+            const errorSpan = parent.querySelector('.error-msg');
+            errorSpan.textContent = '';
+            input.classList.remove('error');
+        }
+        function validateNombre() {
+            if (nombre.value.trim() === '') {
+                showError(nombre, 'El nombre es obligatorio');
+                return false;
+            }
+            clearError(nombre);
+            return true;
+        }
+        function validateEmail() {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!re.test(email.value.trim())) {
+                showError(email, 'Correo electrónico inválido');
+                return false;
+            }
+            clearError(email);
+            return true;
+        }
+        function validateMensaje() {
+            if (mensaje.value.trim() === '') {
+                showError(mensaje, 'El mensaje no puede estar vacío');
+                return false;
+            }
+            clearError(mensaje);
+            return true;
+        }
+        nombre.addEventListener('input', validateNombre);
+        email.addEventListener('input', validateEmail);
+        mensaje.addEventListener('input', validateMensaje);
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const isNombreValid = validateNombre();
+            const isEmailValid = validateEmail();
+            const isMensajeValid = validateMensaje();
+            if (isNombreValid && isEmailValid && isMensajeValid) {
+                successDiv.style.display = 'block';
+                form.reset();
+                setTimeout(() => { successDiv.style.display = 'none'; }, 4000);
+            }
+        });
+
+        // Botones copiar
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const textToCopy = btn.getAttribute('data-copy');
+                navigator.clipboard.writeText(textToCopy);
+                btn.textContent = '¡Copiado!';
+                setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
+            });
+        });
+    </script>
+    <!-- Overlay de transición entre páginas -->
+    <div id="page-transition"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: transparent; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity 0.2s ease;">
+    </div>
+</body>
+
+</html>

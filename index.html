@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <script>
+        (function () {
+            var modo = localStorage.getItem('modo');
+            var isDark = (modo === 'dark');
+            // Aplicamos clase dark al html
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            }
+            // Inyectamos CSS inline para forzar el fondo inmediato
+            var style = document.createElement('style');
+            style.textContent = 'html { background: ' + (isDark ? '#0f1613' : '#f4f6f5') + '; }';
+            document.head.appendChild(style);
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://conalepbc.edu.mx/wp-content/uploads/2020/01/faviconconalep-1-32x32.png"
+        sizes="32x32">
+    <title>CONALEP Tijuana II</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+    <script defer src="funciones.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-container">
+                <img src="imagenes/logoNav.png" alt="Logo CONALEP" class="logo">
+            </div>
+            <nav class="nav-container">
+                <ul class="nav">
+                    <li><a href="index.html" class="activo">Inicio</a></li>
+
+                    <!-- PTB desplegable (sin enlace a ninguna página) -->
+                    <li class="nav-dropdown">
+                        <div class="nav-dropdown-trigger">
+                            <span class="nav-link-ptb">PTB</span>
+                            <span class="dropdown-arrow" aria-label="Abrir menú de carreras">▾</span>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="administracion.html">
+                                    <span class="drop-icon">📊</span>
+                                    <span class="drop-texto">
+                                        <strong>Administración</strong>
+                                        <small>Gestión y liderazgo</small>
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="alimentos.html">
+                                    <span class="drop-icon">🍽️</span>
+                                    <span class="drop-texto">
+                                        <strong>Alimentos y Bebidas</strong>
+                                        <small>Gastronomía profesional</small>
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="conservacion.html">
+                                    <span class="drop-icon">🌿</span>
+                                    <span class="drop-texto">
+                                        <strong>Cuidado del Medio Ambiente</strong>
+                                        <small>Desarrollo sustentable</small>
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="informatica.html">
+                                    <span class="drop-icon">💻</span>
+                                    <span class="drop-texto">
+                                        <strong>Informática</strong>
+                                        <small>Software y tecnología</small>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="drop-ver-todas">
+                                <a href="#carreras">Ver todas las carreras →</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li><a href="acerca.html">Acerca</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <button id="modoBtn" class="modo-btn" aria-label="Cambiar modo oscuro">
+                <span class="modo-icono">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <img src="imagenes/presentacion.png" alt="Campus CONALEP Tijuana II" class="hero-img">
+            <div class="hero-overlay">
+                <div class="hero-content">
+                    <span class="hero-badge">Plantel Tijuana II</span>
+                    <h1>CONALEP BC</h1>
+                    <p>Formación técnica profesional de calidad</p>
+                    <div class="hero-btns">
+                        <a href="#carreras" class="btn-hero-pri">Conoce nuestras carreras</a>
+                        <a href="contacto.html" class="btn-hero-sec">Contáctanos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section class="estadisticas">
+            <div class="stats-grid">
+                <div class="stat">
+                    <span class="stat-num">+30</span>
+                    <span class="stat-label">Años formando técnicos</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num">4</span>
+                    <span class="stat-label">Carreras PTB</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num">+2,000</span>
+                    <span class="stat-label">Egresados exitosos</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num">3</span>
+                    <span class="stat-label">Años de estudio</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIÉNES SOMOS -->
+        <section class="quienes">
+            <div class="quienes-inner">
+                <div class="quienes-texto">
+                    <span class="etiqueta-seccion">¿Quiénes somos?</span>
+                    <h2>Una institución comprometida con tu futuro</h2>
+                    <p>
+                        El Colegio Nacional de Educación Profesional Técnica (CONALEP) Tijuana II
+                        es una institución de educación media superior que forma Profesionales
+                        Técnicos Bachiller capaces de incorporarse de inmediato al sector productivo
+                        o continuar estudios superiores.
+                    </p>
+                    <p>
+                        Contamos con instalaciones modernas, laboratorios especializados y docentes
+                        con amplia experiencia en el sector industrial y de servicios. Nuestro modelo
+                        educativo combina teoría y práctica para garantizar egresados competitivos
+                        a nivel regional y nacional.
+                    </p>
+                    <a href="acerca.html" class="btn-outline">Conoce más sobre nosotros</a>
+                </div>
+                <div class="quienes-imagen">
+                    <img src="imagenes/presentacion.png" alt="Instalaciones CONALEP Tijuana II">
+                </div>
+            </div>
+        </section>
+
+        <!-- CARRERAS (sección con ID para ancla) -->
+        <section id="carreras" class="cards-section">
+            <div class="section-header centrado">
+                <span class="etiqueta-seccion">Oferta educativa</span>
+                <h2 class="section-title">Nuestras Carreras PTB</h2>
+                <p class="section-desc">Elige la carrera que mejor se adapte a tus intereses y construye tu futuro
+                    profesional.</p>
+            </div>
+            <div class="cards">
+                <article class="card" onclick="location.href='administracion.html'">
+                    <div class="card-img-wrap">
+                        <img src="imagenes/administracion.png" alt="Administración">
+                        <span class="card-badge">Negocios</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Administración</h3>
+                        <p>Gestión empresarial, contabilidad y liderazgo organizacional.</p>
+                        <span class="card-arrow">Ver carrera →</span>
+                    </div>
+                </article>
+                <article class="card" onclick="location.href='alimentos.html'">
+                    <div class="card-img-wrap">
+                        <img src="imagenes/Alimentos.png" alt="Alimentos y Bebidas">
+                        <span class="card-badge">Gastronomía</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Alimentos y Bebidas</h3>
+                        <p>Preparación y servicio profesional en el área gastronómica.</p>
+                        <span class="card-arrow">Ver carrera →</span>
+                    </div>
+                </article>
+                <article class="card" onclick="location.href='conservacion.html'">
+                    <div class="card-img-wrap">
+                        <img src="imagenes/Conservacion.png" alt="Cuidado del Medio Ambiente">
+                        <span class="card-badge">Sustentabilidad</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Cuidado del Medio Ambiente</h3>
+                        <p>Protección ambiental, recursos naturales y desarrollo sustentable.</p>
+                        <span class="card-arrow">Ver carrera →</span>
+                    </div>
+                </article>
+                <article class="card" onclick="location.href='informatica.html'">
+                    <div class="card-img-wrap">
+                        <img src="imagenes/Informatica.png" alt="Informática">
+                        <span class="card-badge">Tecnología</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Informática</h3>
+                        <p>Desarrollo de software, redes y tecnologías digitales.</p>
+                        <span class="card-arrow">Ver carrera →</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- POR QUÉ ELEGIRNOS -->
+        <section class="porque">
+            <div class="porque-inner">
+                <div class="section-header centrado">
+                    <span class="etiqueta-seccion">Nuestra diferencia</span>
+                    <h2 class="section-title">¿Por qué elegir CONALEP Tijuana II?</h2>
+                </div>
+                <div class="beneficios-grid">
+                    <div class="beneficio">
+                        <div class="beneficio-icono">🎓</div>
+                        <h4>Bachillerato + Título técnico</h4>
+                        <p>Al egresar obtienes simultáneamente tu certificado de bachillerato y el título de Profesional
+                            Técnico Bachiller.</p>
+                    </div>
+                    <div class="beneficio">
+                        <div class="beneficio-icono">🏭</div>
+                        <h4>Vinculación con la industria</h4>
+                        <p>Convenios con empresas de Tijuana y la región para prácticas profesionales y bolsa de
+                            trabajo.</p>
+                    </div>
+                    <div class="beneficio">
+                        <div class="beneficio-icono">🔬</div>
+                        <h4>Laboratorios equipados</h4>
+                        <p>Instalaciones modernas con equipo actualizado en cada área para aprendizaje 100% práctico.
+                        </p>
+                    </div>
+                    <div class="beneficio">
+                        <div class="beneficio-icono">📚</div>
+                        <h4>Continúa en la universidad</h4>
+                        <p>Plan de estudios compatible con universidades públicas y privadas para seguir tu formación.
+                        </p>
+                    </div>
+                    <div class="beneficio">
+                        <div class="beneficio-icono">🌎</div>
+                        <h4>Ubicación estratégica</h4>
+                        <p>Tijuana, ciudad fronteriza con alta demanda laboral técnica en manufactura, servicios y
+                            tecnología.</p>
+                    </div>
+                    <div class="beneficio">
+                        <div class="beneficio-icono">💡</div>
+                        <h4>Docentes especializados</h4>
+                        <p>Maestros con experiencia en el sector productivo que te preparan con habilidades del mercado
+                            real.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER INSCRIPCIONES -->
+        <section class="aviso-banner">
+            <div class="aviso-inner">
+                <div class="aviso-texto">
+                    <span class="aviso-tag">📢 Inscripciones abiertas</span>
+                    <h3>Ciclo escolar 2026 — Únete a CONALEP Tijuana II</h3>
+                    <p>Inicia tu formación técnica y asegura tu lugar. Cupo limitado.</p>
+                </div>
+                <a href="contacto.html" class="btn-aviso">Solicitar información</a>
+            </div>
+        </section>
+
+        <!-- GALERÍA INSTALACIONES -->
+        <section class="instalaciones">
+            <div class="instalaciones-inner">
+                <div class="section-header centrado">
+                    <span class="etiqueta-seccion">Nuestro plantel</span>
+                    <h2 class="section-title">Instalaciones y recursos</h2>
+                    <p class="section-desc">Espacios diseñados para un aprendizaje técnico de alto nivel.</p>
+                </div>
+                <div class="inst-grid">
+                    <div class="inst-item grande">
+                        <img src="imagenes/presentacion.png" alt="Campus principal">
+                        <div class="inst-label">Campus principal</div>
+                    </div>
+                    <div class="inst-item">
+                        <img src="imagenes/Informatica.png" alt="Laboratorio de cómputo">
+                        <div class="inst-label">Laboratorio de cómputo</div>
+                    </div>
+                    <div class="inst-item">
+                        <img src="imagenes/Alimentos.png" alt="Cocina profesional">
+                        <div class="inst-label">Cocina profesional</div>
+                    </div>
+                    <div class="inst-item">
+                        <img src="imagenes/Conservacion.png" alt="Área de ciencias">
+                        <div class="inst-label">Área de ciencias</div>
+                    </div>
+                    <div class="inst-item">
+                        <img src="imagenes/aulasEspe.png" alt="Aulas especializadas">
+                        <div class="inst-label">Aulas especializadas</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA FINAL -->
+        <section class="cta-final">
+            <div class="cta-inner">
+                <h2>¿Listo para comenzar tu carrera técnica?</h2>
+                <p>Contáctanos y te orientamos sobre el proceso de admisión, fechas y documentos necesarios.</p>
+                <div class="cta-btns">
+                    <a href="contacto.html" class="btn-hero-pri">Contáctanos ahora</a>
+                    <a href="#carreras" class="btn-hero-sec">Ver carreras</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <img src="imagenes/logoFooter.png" alt="Logo CONALEP" class="footer-logo">
+                <p class="footer-desc">Formando el talento técnico de México desde Tijuana, Baja California.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-titulo">Carreras PTB</p>
+                <ul class="footer-links">
+                    <li><a href="administracion.html">Administración</a></li>
+                    <li><a href="alimentos.html">Alimentos y Bebidas</a></li>
+                    <li><a href="conservacion.html">Cuidado del Medio Ambiente</a></li>
+                    <li><a href="informatica.html">Informática</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-titulo">Navegación</p>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="acerca.html">Acerca de</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CONALEP Tijuana II · Todos los derechos reservados</p>
+        </div>
+    </footer>
+    <!-- Overlay de transición entre páginas -->
+    <div id="page-transition"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: transparent; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity 0.2s ease;">
+    </div>
+</body>
+
+</html>
